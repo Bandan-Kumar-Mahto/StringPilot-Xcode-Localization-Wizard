@@ -7,7 +7,7 @@ echo "🧭 Starting StringPilot Build & Package Automation..."
 
 # 1. Resolve dynamic paths relative to script location
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CODE_DIR="$(cd "$SCRIPT_DIR/../Code" && pwd)"
+CODE_DIR="$(cd "$SCRIPT_DIR/../../Code" && pwd)"
 BUILD_DIR="$SCRIPT_DIR/build"
 TEMP_DMG_DIR="$BUILD_DIR/dmg_root"
 
