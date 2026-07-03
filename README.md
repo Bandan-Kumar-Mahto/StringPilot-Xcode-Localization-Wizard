@@ -1,0 +1,1 @@
+# StringPilot-Xcode-Localization-Wizard
