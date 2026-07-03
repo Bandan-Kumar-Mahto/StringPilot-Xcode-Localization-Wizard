@@ -11,16 +11,18 @@
 ## ✨ Features
 
 *   **🗂️ Unified Project Explorer** – Collapsible folder tree representing your Xcode project. Quickly search, browse, and view all `.strings` and `.xcstrings` files while automatically ignoring compiler build folders (`DerivedData`, `Pods`, `.git`).
+*   **➕ Add New Languages Instantly** – Easily add new target languages/locales with a single click. StringPilot automatically updates the JSON schema of `.xcstrings` files or generates the appropriate `.lproj` folder structure and files for legacy `.strings` setups.
 *   **🔍 Swift String Extractor** – Scan any Swift file to extract raw string literals with line numbers, code snippets, and automatic exclusion of non-localizable assets (e.g. `Color`, `Image`, hex codes).
 *   **🛠️ Deep Auditing Engine** – Audit your localizations instantly to discover:
     *   **Missing translations** (empty strings).
     *   **Untranslated copies** (values matching the English base translation).
     *   **Missing target language files**.
     *   **Duplicate localization keys** across tables.
-*   **🤖 Context-Aware AI Translation** – Translate localization keys instantly using advanced AI models. It feeds surrounding Swift code context to the model to produce accurate, idiomatic translations.
+*   **🤖 Context-Aware AI Translation** – Translate localization keys instantly using advanced AI models. It feeds surrounding Swift code context to the model to produce highly accurate, idiomatic translations.
 *   **🔌 Cloud & Local AI Engines** – Integrated support for both cloud APIs and offline-first local language models:
     *   **Cloud Providers:** Claude (Anthropic), OpenAI (ChatGPT), Gemini (Google).
     *   **Local Servers (Free & Offline):** Ollama, LM Studio, MLX (optimized for Apple Silicon).
+*   **🆓 Free & Keyless Fallback Chain** – No API key? No problem. If no AI provider is configured, StringPilot uses a multi-tier fallback chain utilizing public, free translation endpoints (**Google Translate**, **MyMemory**, and **LibreTranslate**) so you can start translating out of the box.
 *   **🔒 Strict Placeholder Protection** – Guarantees placeholder tokens (like `%@`, `%d`, `%lld`, or custom brackets) are kept intact during automated AI translation.
 *   **💻 Native macOS Experience** – Beautiful SwiftUI layout with translucent materials, native sidebars, fluid animations, and support for both Light and Dark mode.
 
@@ -48,10 +50,11 @@ Click the **Open Project** button in the toolbar and choose the root folder of y
 ### 2. Run an Audit
 Navigate through your folder structure. Files with issues (missing translations or untranslated keys) will be highlighted with red or orange warning badges. Select a `.strings` or `.xcstrings` file to see a complete audit list.
 
-### 3. Translate with AI
+### 3. Translate with AI or Free Fallback
 1. Go to the app **Settings** to select your preferred AI provider (Claude, OpenAI, Gemini, or a local server like Ollama).
 2. Enter your API key (stored securely in your macOS Keychain) or specify your local server URL.
 3. Select any localization entry and click **Translate** (or batch translate the entire file) to instantly populate translations across all target languages.
+4. *If you do not configure an AI provider, the app will seamlessly translate using the built-in, free translation chain.*
 
 ---
 
