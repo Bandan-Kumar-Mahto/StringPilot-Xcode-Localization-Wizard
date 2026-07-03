@@ -51,3 +51,19 @@ If you have the GitHub CLI installed, run this command from the root of the `App
 ```bash
 gh release create v1.0.0 ./StringPilot.dmg --title "StringPilot v1.0.0" --notes "Initial public release of StringPilot Xcode Localization Wizard"
 ```
+
+---
+
+## 💿 Building a Premium Aligned DMG
+By default, the `build_release.sh` script will package the application using standard macOS `hdiutil`. To generate a beautifully aligned macOS drag-and-drop DMG:
+
+1. Install **`create-dmg`** via Homebrew:
+   ```bash
+   brew install create-dmg
+   ```
+2. Run the script:
+   ```bash
+   ./build_release.sh
+   ```
+The script will automatically detect `create-dmg` and generate a professionally formatted distribution DMG with custom window sizes and correct layout coordinates.
+

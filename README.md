@@ -4,6 +4,16 @@
 [![Platform](https://img.shields.io/badge/platform-macOS%2012.0+-darkgray?style=flat-square)](https://apple.com)
 [![Swift](https://img.shields.io/badge/Swift-5.9+-orange?style=flat-square)](https://swift.org)
 
+> [!WARNING]
+> **macOS Gatekeeper Warning:** Because this release is ad-hoc signed, macOS Gatekeeper will block it from launching with an *"unidentified developer"* message on first run.
+> 
+> To launch the app:
+> 1. Double-click the downloaded **`StringPilot.zip`** to extract the app, or mount the **`StringPilot.dmg`** volume.
+> 2. Drag **`StringPilot.app`** to your **`/Applications`** folder.
+> 3. Open macOS **System Settings** ➡️ **Privacy & Security** and scroll down to the Security section.
+> 4. Click **Open Anyway** next to the warning for StringPilot.
+> 5. (Alternatively, **Right-click / Control-click** the app in Finder, select **Open**, and then confirm).
+
 > **StringPilot** is a native, premium macOS application designed to help developers audit, edit, and translate iOS/macOS localization files (`.strings` and `.xcstrings`) with ease. Combining a file explorer, a Swift source scanner, and AI translation integrations, StringPilot takes the friction out of localizing Xcode projects.
 
 ---
