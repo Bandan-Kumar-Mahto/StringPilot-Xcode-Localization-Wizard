@@ -16,6 +16,8 @@
 
 > **StringPilot** is a native, premium macOS application designed to help developers audit, edit, and translate iOS/macOS localization files (`.strings` and `.xcstrings`) with ease. Combining a file explorer, a Swift source scanner, and AI translation integrations, StringPilot takes the friction out of localizing Xcode projects.
 
+> **💡 Prefer build-time automation?** Check out **[`translator.py`](https://github.com/Bandan-Kumar-Mahto/xcstrings-autotranslate)** — a companion Python script that plugs into your Xcode build phases and auto-translates missing `.xcstrings` entries on every build, no app required. See [Auto-Translate at Build Time](#-auto-translate-at-build-time-translatorpy) below.
+
 ---
 
 ## ✨ Features
@@ -73,6 +75,69 @@ Navigate through your folder structure. Files with issues (missing translations 
 *   **Model Suggestion Warning:** Always verify AI-suggested translations before pushing them to production. Low-context models or small local servers may occasionally hallucinate incorrect phrasing.
 *   **Context Generation:** By utilizing the surrounding Swift source lines, StringPilot helps LLMs understand if a word like *"Open"* is a verb (e.g. open a file) or an adjective (e.g. the door is open), ensuring the correct translation is chosen.
 *   **System Placeholders:** Do not worry about losing `%@` or `%d`. StringPilot temporarily masks placeholders before sending strings to the AI, restoring them accurately in the target output.
+
+---
+
+## 🐍 Auto-Translate at Build Time (`translator.py`)
+
+If you'd rather have translations fill in automatically every time you build in Xcode — no app, no manual clicking — use **`translator.py`** from the companion repo **[xcstrings-autotranslate](https://github.com/Bandan-Kumar-Mahto/xcstrings-autotranslate)**.
+
+**⬇️ Direct download:** [translator.py](https://raw.githubusercontent.com/Bandan-Kumar-Mahto/xcstrings-autotranslate/main/translator.py)
+
+**What it does:**
+
+*   Runs as an Xcode **Run Script** build phase and scans your `.xcstrings` catalog for missing/untranslated entries on every build.
+*   Translates them automatically (Google Translate by default, no API key needed, with MyMemory/Linguee fallbacks).
+*   Preserves format placeholders (`%@`, `%d`, etc.) so translated strings stay code-safe.
+*   Multi-threaded with retry/backoff, and can convert legacy `.lproj/Localizable.strings` setups into a `.xcstrings` catalog automatically.
+
+**Quick start:**
+
+1. Download `translator.py` (link above) into your app target's `Resources` folder, next to your `Localizable.xcstrings`.
+2. In Xcode: select your target → **Build Phases** → **+** → **New Run Script Phase**, drag it **above** `Compile Sources`, and paste:
+
+    ```bash
+    #!/bin/sh
+    set -euo pipefail
+
+    if [ -n "${CI:-}" ] || [ -n "${XCODE_CLOUD:-}" ]; then
+        echo "⏭️ CI detected – skipping translator script."
+        exit 0
+    fi
+
+    if [ "$CONFIGURATION" = "Debug" ]; then
+        SCRIPT_PATH="${SRCROOT}/YourAppName/Resources/translator.py"
+        RESOURCE_DIR="${SRCROOT}/YourAppName/Resources"
+
+        if [ ! -f "$SCRIPT_PATH" ]; then
+            echo "❗️ ERROR: Python script not found: $SCRIPT_PATH"
+            exit 1
+        fi
+
+        /usr/bin/env python3 "$SCRIPT_PATH" \
+            --resource-dir "$RESOURCE_DIR" \
+            --no-interactive
+    else
+        echo "⏭️ Skipping translator – not a Debug build"
+    fi
+    ```
+
+    Replace `YourAppName` (both occurrences) with your app's actual source folder name, and disable **User Script Sandboxing** in Build Settings so the script can install its Python dependencies. (Full detail on both in the [xcstrings-autotranslate README](https://github.com/Bandan-Kumar-Mahto/xcstrings-autotranslate#step-3--disable-user-script-sandboxing).)
+
+3. Build — missing strings across all your project's languages get filled in automatically.
+
+**About `L()`:** the demo repo recommends writing your strings as `L("Cancel")` instead of `Text("Cancel")` in non-SwiftUI code — Xcode 15+ auto-extracts the literal into `.xcstrings` on build, so `translator.py` picks it up with zero manual key-adding. It's a tiny custom wrapper you copy into your own project (it is **not** part of Swift/Foundation):
+
+```swift
+@inline(__always)
+func L(_ resource: LocalizedStringResource) -> String {
+    String(localized: resource)
+}
+```
+
+It's entirely optional — SwiftUI's own `Text("key")` or `String(localized:)` work fine without it — but if you're adding many strings at once, `L()` plus StringPilot's bulk key-adding is the fastest path. See [Using Localized Strings in Code](https://github.com/Bandan-Kumar-Mahto/xcstrings-autotranslate#using-localized-strings-in-code) in the xcstrings-autotranslate README for the other helper variants (`AppStrings`, `LanguageManager`, etc.) and thread-count tuning.
+
+> Prefer editing localizations by hand instead of at build time? That's exactly what StringPilot (this app) is for — the two tools pair well: use StringPilot to add keys/audit/spot-check, and `translator.py` to keep everything filled in automatically as you build.
 
 ---
 
